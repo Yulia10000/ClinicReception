@@ -6,6 +6,8 @@ namespace ClinicReception.Core.Policies;
 
 public sealed class DiscountPricingPolicy : IPricingPolicy
 {
+    public const decimal MaxDiscount = 150m;
+
     private readonly decimal _discountRate;
 
     public DiscountPricingPolicy(decimal discountRate)
@@ -20,6 +22,13 @@ public sealed class DiscountPricingPolicy : IPricingPolicy
 
     public decimal PriceOf(OrderLine line)
     {
-        return line.Amount * (1m - _discountRate);
+        decimal discount = decimal.Round(line.Amount * _discountRate, 2);
+
+        if (discount > MaxDiscount)
+        {
+            discount = MaxDiscount;
+        }
+
+        return line.Amount - discount;
     }
 }
