@@ -22,13 +22,27 @@ public sealed class DiscountPricingPolicy : IPricingPolicy
 
     public decimal PriceOf(OrderLine line)
     {
-        decimal discount = decimal.Round(line.Amount * _discountRate, 2);
+        EnsureAmountIsValid(line.Amount);
 
-        if (discount > MaxDiscount)
-        {
-            discount = MaxDiscount;
-        }
+        decimal discount = CalculateDiscount(line.Amount);
 
         return line.Amount - discount;
+    }
+
+    private decimal CalculateDiscount(decimal amount)
+    {
+        decimal rawDiscount = decimal.Round(amount * _discountRate, 2);
+
+        return Math.Min(rawDiscount, MaxDiscount);
+    }
+
+    private static void EnsureAmountIsValid(decimal amount)
+    {
+        if (amount < 0m)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(amount),
+                "Сума не може бути від'ємною.");
+        }
     }
 }
