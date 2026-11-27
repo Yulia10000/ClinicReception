@@ -10,8 +10,8 @@ public class DiscountPricingPolicyTests
     [InlineData(0.05, 2, 200.0, 380.0)]
     [InlineData(0.10, 2, 200.0, 360.0)]
     [InlineData(0.25, 2, 200.0, 300.0)]
-    [InlineData(0.50, 2, 200.0, 200.0)]
-    [InlineData(0.9999, 2, 200.0, 0.04)]
+    [InlineData(0.50, 1, 200.0, 100.0)]
+    [InlineData(0.9999, 1, 100.0, 0.01)]
     public void PriceOf_DifferentDiscountRates_ReturnsExpectedAmount(
         double discountRate,
         int quantity,
