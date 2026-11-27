@@ -487,3 +487,6 @@ $RECYCLE.BIN/
 *.user
 data/*.local.json
 *.local
+# Test results and coverage
+TestResults/
+coverage/
