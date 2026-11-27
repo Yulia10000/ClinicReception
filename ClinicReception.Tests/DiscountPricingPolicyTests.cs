@@ -46,4 +46,18 @@ public class DiscountPricingPolicyTests
         // Assert
         Assert.Equal("discountRate", exception.ParamName);
     }
+
+    [Fact]
+    public void PriceOf_LargeAmount_DiscountIsCappedAt150()
+    {
+        // Arrange
+        var policy = new DiscountPricingPolicy(0.20m);
+        var line = new OrderLine("SERVICE-2", 1, 5000m);
+
+        // Act
+        decimal actual = policy.PriceOf(line);
+
+        // Assert
+        Assert.Equal(4850m, actual);
+    }
 }
