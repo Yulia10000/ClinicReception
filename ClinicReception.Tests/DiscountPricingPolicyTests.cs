@@ -5,83 +5,45 @@ namespace ClinicReception.Tests;
 
 public class DiscountPricingPolicyTests
 {
-    [Fact]
-    public void Constructor_NegativeDiscount_ThrowsException()
+    [Theory]
+    [InlineData(0.0, 2, 200.0, 400.0)]
+    [InlineData(0.05, 2, 200.0, 380.0)]
+    [InlineData(0.10, 2, 200.0, 360.0)]
+    [InlineData(0.25, 2, 200.0, 300.0)]
+    [InlineData(0.50, 2, 200.0, 200.0)]
+    [InlineData(0.9999, 2, 200.0, 0.04)]
+    public void PriceOf_DifferentDiscountRates_ReturnsExpectedAmount(
+        double discountRate,
+        int quantity,
+        double unitPrice,
+        double expected)
     {
         // Arrange
-        decimal discountRate = -0.01m;
+        var policy = new DiscountPricingPolicy((decimal)discountRate);
+        var line = new OrderLine("SERVICE-1", quantity, (decimal)unitPrice);
 
         // Act
-        var action = () => new DiscountPricingPolicy(discountRate);
+        decimal actual = policy.PriceOf(line);
 
         // Assert
-        Assert.Throws<ArgumentOutOfRangeException>(action);
+        Assert.Equal((decimal)expected, actual);
     }
 
-    [Fact]
-    public void PriceOf_ZeroDiscount_ReturnsFullAmount()
+    [Theory]
+    [InlineData(-0.01)]
+    [InlineData(-1.0)]
+    [InlineData(1.0)]
+    [InlineData(1.01)]
+    public void Constructor_InvalidDiscountRate_ThrowsOutOfRange(
+        double discountRate)
     {
         // Arrange
-        var policy = new DiscountPricingPolicy(0m);
-        var line = new OrderLine("SERVICE-1", 2, 200m);
+        var action = () => new DiscountPricingPolicy((decimal)discountRate);
 
         // Act
-        decimal result = policy.PriceOf(line);
+        var exception = Assert.Throws<ArgumentOutOfRangeException>(action);
 
         // Assert
-        Assert.Equal(400m, result);
-    }
-
-    [Fact]
-    public void PriceOf_FivePercentDiscount_ReturnsReducedAmount()
-    {
-        // Arrange
-        var policy = new DiscountPricingPolicy(0.05m);
-        var line = new OrderLine("SERVICE-2", 2, 200m);
-
-        // Act
-        decimal result = policy.PriceOf(line);
-
-        // Assert
-        Assert.Equal(380m, result);
-    }
-
-    [Fact]
-    public void Constructor_DiscountBelowOne_ReturnsPolicy()
-    {
-        // Arrange
-        decimal discountRate = 0.9999m;
-
-        // Act
-        var policy = new DiscountPricingPolicy(discountRate);
-
-        // Assert
-        Assert.NotNull(policy);
-    }
-
-    [Fact]
-    public void Constructor_DiscountEqualToOne_ThrowsException()
-    {
-        // Arrange
-        decimal discountRate = 1m;
-
-        // Act
-        var action = () => new DiscountPricingPolicy(discountRate);
-
-        // Assert
-        Assert.Throws<ArgumentOutOfRangeException>(action);
-    }
-
-    [Fact]
-    public void Constructor_DiscountAboveOne_ThrowsException()
-    {
-        // Arrange
-        decimal discountRate = 1.01m;
-
-        // Act
-        var action = () => new DiscountPricingPolicy(discountRate);
-
-        // Assert
-        Assert.Throws<ArgumentOutOfRangeException>(action);
+        Assert.Equal("discountRate", exception.ParamName);
     }
 }
