@@ -66,4 +66,18 @@ public class DocumentServiceTests
         // Assert
         Assert.Equal("document", exception.ParamName);
     }
+    [Fact]
+    public void Place_NullDocument_ThrowsArgumentNullException()
+    {
+        var service = new DocumentService(
+            new FakeDocumentRepository(),
+            new StubPricingPolicy(25m),
+            NullLogger<DocumentService>.Instance);
+
+        var exception = Assert.Throws<ArgumentNullException>(
+            () => service.Place(null!));
+
+        Assert.Equal("document", exception.ParamName);
+    }
+
 }
