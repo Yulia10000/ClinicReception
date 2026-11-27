@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ClinicReception.Core\ClinicReception.Core.csproj" />
+    <ProjectReference Include="..\ClinicReception\ClinicReception.Core\ClinicReception.Core.csproj" />
   </ItemGroup>
 
 </Project>
