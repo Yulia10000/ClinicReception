@@ -495,3 +495,7 @@ coverage/
 ClinicReception.App/bin/
 ClinicReception.App/obj/
 ClinicReception/ClinicReception.App/
+
+# Local secrets and settings
+appsettings.Local.json
+**/*.secrets.json

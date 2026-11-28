@@ -18,8 +18,19 @@ public class DomainTests
     {
         Appointment appointment = new();
 
-        appointment.AddItem(new VisitItem { Price = 150m });
-        appointment.AddItem(new VisitItem { Price = 250m });
+        appointment.AddItem(new VisitItem
+        {
+            ServiceName = "Консультація",
+            Price = 150m,
+            DurationMinutes = 30,
+        });
+
+        appointment.AddItem(new VisitItem
+        {
+            ServiceName = "Діагностика",
+            Price = 250m,
+            DurationMinutes = 20,
+        });
 
         Assert.Equal(400m, appointment.Total());
         Assert.Equal(2, appointment.Items.Count);
@@ -46,6 +57,34 @@ public class DomainTests
         Assert.Equal(300m, item.Amount);
         Assert.Equal("Консультація", item.ServiceName);
         Assert.Equal(30, item.DurationMinutes);
+    }
+
+    [Theory]
+    [InlineData("", 100, 30)]
+    [InlineData(
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" +
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        100,
+        30)]
+    [InlineData("Консультація", -1, 30)]
+    [InlineData("Консультація", 100001, 30)]
+    [InlineData("Консультація", 100, 0)]
+    [InlineData("Консультація", 100, 481)]
+    public void AppointmentRejectsInvalidVisitItems(
+        string serviceName,
+        decimal price,
+        int durationMinutes)
+    {
+        Appointment appointment = new();
+
+        VisitItem item = new()
+        {
+            ServiceName = serviceName,
+            Price = price,
+            DurationMinutes = durationMinutes,
+        };
+
+        Assert.ThrowsAny<ArgumentException>(() => appointment.AddItem(item));
     }
 
     [Fact]
