@@ -488,3 +488,10 @@ $RECYCLE.BIN/
 data/*.local.json
 *.local
 coverage/
+
+!ClinicReception.App/
+!ClinicReception.App/**
+
+ClinicReception.App/bin/
+ClinicReception.App/obj/
+ClinicReception/ClinicReception.App/
