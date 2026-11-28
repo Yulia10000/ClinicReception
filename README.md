@@ -1,4 +1,5 @@
 # ClinicReception
+![CI](https://github.com/Yulia10000/ClinicReception/actions/workflows/ci.yml/badge.svg)
 
 Навчальний проєкт з дисципліни «Конструювання програмного забезпечення».
 

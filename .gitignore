@@ -487,3 +487,15 @@ $RECYCLE.BIN/
 *.user
 data/*.local.json
 *.local
+coverage/
+
+!ClinicReception.App/
+!ClinicReception.App/**
+
+ClinicReception.App/bin/
+ClinicReception.App/obj/
+ClinicReception/ClinicReception.App/
+
+# Local secrets and settings
+appsettings.Local.json
+**/*.secrets.json

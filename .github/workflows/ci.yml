@@ -1,0 +1,42 @@
+name: ClinicReception CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore ClinicReception.sln
+
+      - name: Verify code formatting
+        run: dotnet format ClinicReception.sln --verify-no-changes --no-restore
+
+      - name: Build solution
+        run: dotnet build ClinicReception.sln --configuration Release --no-restore
+
+      - name: Run tests with coverage
+        run: dotnet test ClinicReception.sln --configuration Release -p:CollectCoverage=true -p:CoverletOutputFormat=cobertura -p:Threshold=60 -p:ThresholdType=line
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: '**/coverage.cobertura.xml'
